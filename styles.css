@@ -1,0 +1,128 @@
+:root{--space:#020409;--white:#e9eff4;--cyan:#7fdcec;--quiet:rgba(205,220,232,.8);--mono:"DM Mono",ui-monospace,Menlo,monospace;--sans:"Manrope",system-ui,sans-serif;--serif:"Noto Serif SC","Songti SC",Georgia,serif}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--space)}body{color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased}button,a{font:inherit;-webkit-tap-highlight-color:transparent}button{color:inherit}
+:focus-visible{outline:1px solid var(--cyan);outline-offset:4px}
+
+/* ---------- scene ---------- */
+.universe-page{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--space);user-select:none;-webkit-user-select:none}
+#space-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.is-dragging #space-canvas{cursor:grabbing}
+
+/* ---------- interface: hidden during the opening, then resolves into focus ---------- */
+.worlds,.copyright,.solar-system{transition:opacity 1.1s ease,filter 1.1s ease,visibility 0s}
+.is-intro .worlds,.is-intro .copyright,.is-intro .solar-system{opacity:0;filter:blur(8px);visibility:hidden}
+.is-travelling .worlds,.is-travelling .copyright,.is-travelling .solar-system{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+
+/* Eight names at the edge of the universe: name > concept > statement (texts: fragments.js).
+   They sit beneath the article planets, so a passing planet always stays clickable. */
+.worlds{position:absolute;inset:0;pointer-events:none}
+.world{position:absolute;transform:translateY(calc(var(--lift,0px)*-1));transition:transform .35s cubic-bezier(.2,.7,.2,1);text-shadow:0 0 3px rgba(0,2,8,.85),0 0 12px rgba(0,2,8,.95),0 0 26px rgba(0,2,8,.8)}
+.world-button{position:relative;display:block;padding:16px 20px;margin:-16px -20px;border:0;background:none;color:var(--white);font:12px/1.4 var(--mono);letter-spacing:.14em;white-space:nowrap;text-shadow:inherit;cursor:pointer;pointer-events:auto;touch-action:none}
+.world-button::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--lift,0px)} /* the pointer never loses a name that rises */
+.world-button:focus-visible{outline-offset:-8px}
+.world-name{display:block;opacity:.72;transition:opacity .35s ease}
+.world-reveal{position:absolute;top:100%;left:0;width:var(--measure);--measure:248px}
+.is-open .world-reveal{pointer-events:auto;touch-action:none;cursor:pointer}
+/* the listening area also covers the space a block has just moved out of */
+.is-open .world-reveal::before,.is-open .world-reveal::after{content:"";position:absolute;left:0;right:0}
+.is-open .world-reveal::before{bottom:100%;height:max(0px,var(--dodge,0px))}.is-open .world-reveal::after{top:100%;height:calc(10px + var(--lift,0px) + max(0px,var(--dodge,0px)*-1))}
+.world-phrase,.world-statement{margin:0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+.world-phrase{padding-top:5px;color:var(--accent);font:italic 11.5px/1.5 var(--mono);letter-spacing:.09em;white-space:nowrap}
+.world-statement{padding-top:7px;color:#a1a7b2;font:400 11px/1.8 var(--sans);letter-spacing:.015em;text-wrap:balance}
+.world.is-open .world-name{opacity:1}
+.is-open .world-phrase,.is-open .world-statement{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.top-left,.top-center,.top-right{top:30px}.middle-left,.middle-right{top:50%}.bottom-left,.bottom-center,.bottom-right{bottom:46px}
+.top-left,.middle-left,.bottom-left{left:3.2%}
+.top-right,.middle-right,.bottom-right{right:3.2%;text-align:right}
+.top-right .world-reveal,.middle-right .world-reveal,.bottom-right .world-reveal{left:auto;right:0}
+.top-center,.bottom-center{left:50%;translate:-50% 0;text-align:center}
+.top-center .world-reveal,.bottom-center .world-reveal{left:50%;translate:-50% 0}
+.middle-left .world-name,.middle-right .world-name{opacity:.55}.middle-left .world-reveal,.middle-right .world-reveal{--measure:212px}
+.copyright{position:absolute;left:0;right:0;bottom:28px;margin:0;text-align:center;color:#a1a7b2;opacity:.8;font:11px/1.2 var(--mono);letter-spacing:.06em;pointer-events:none;text-shadow:0 0 8px rgba(0,2,8,.9)}
+
+.solar-system{position:absolute;z-index:1;inset:0;pointer-events:none}
+.planet-container{position:absolute;inset:0;isolation:isolate}
+/* the sun itself listens; the card appears beside it, above the planets, only while open */
+.sun-trigger{position:absolute;left:0;top:0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;touch-action:none}
+.creator-card{position:absolute;z-index:2;left:0;top:0;width:min(404px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto;padding:16px 18px 13px;display:grid;grid-template-columns:minmax(0,1fr);gap:0 18px;border:1px solid rgba(255,226,186,.15);background:rgba(7,9,16,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 70px rgba(0,0,0,.5),0 0 60px rgba(255,170,80,.10);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.7,.2,1),visibility 0s .42s;user-select:text;-webkit-user-select:text}
+.creator-card.is-open{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
+.creator-card.has-photo{grid-template-columns:124px minmax(0,1fr)}
+.creator-photo{width:124px;height:100%;min-height:165px;max-height:190px;object-fit:cover;align-self:start}
+.creator-photo[hidden]{display:none}
+.creator-text{display:flex;flex-direction:column}
+.creator-text h2{margin:1px 0 9px;color:var(--white);font:400 14px/1.4 var(--mono);letter-spacing:.16em}
+.creator-text p{margin:0 0 12px;color:#a9b0bc;font:400 12px/1.62 var(--sans)}
+.creator-links{display:flex;gap:20px;margin-top:auto}
+.creator-links a{padding:5px 0;color:#d9c3a0;font:11px/1.4 var(--mono);letter-spacing:.1em;text-decoration:none;transition:color .3s}
+.creator-links a span{display:inline-block;transition:transform .3s}
+.creator-card small{grid-column:1/-1;margin-top:11px;padding-top:9px;border-top:1px solid rgba(255,226,186,.10);color:#8a919d;font:10px/1.4 var(--mono);letter-spacing:.07em}
+@media(hover:hover){.creator-links a:hover{color:#fff}.creator-links a:hover span{transform:translate(2px,-2px)}}
+.planet{position:absolute;left:0;top:0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;will-change:transform}
+.planet-info{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;gap:2px;white-space:nowrap;padding:4px 0;text-shadow:0 0 3px rgba(0,2,8,.9),0 0 14px rgba(0,2,8,.95)}
+.planet-name{color:var(--planet-color);font:500 14px/1.3 var(--sans);letter-spacing:.01em;transition:color .3s}.planet-type{color:rgba(222,232,240,.92);font:11px/1.3 var(--mono)}
+.planet:hover .planet-name,.planet:focus-visible .planet-name{color:#fff}
+
+
+/* ---------- opening ---------- */
+.intro{position:absolute;inset:0;z-index:20;pointer-events:none;transition:opacity .8s}.is-ready .intro{opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+.intro-title{position:absolute;left:0;right:0;top:70%;margin:0;text-align:center;font:200 clamp(44px,8.5vw,128px)/1 var(--sans);letter-spacing:-.045em;color:#fff;opacity:0;text-shadow:0 0 40px rgba(0,2,8,.6)}
+.skip-intro{position:absolute;right:3.2%;top:22px;padding:10px 0 10px 20px;border:0;background:none;color:var(--quiet);font:12px var(--mono);letter-spacing:.06em;cursor:pointer;pointer-events:auto}.skip-intro:hover{color:#fff}
+
+/* ---------- fallback when WebGL is unavailable ---------- */
+.no-webgl{background:radial-gradient(circle at 50% 48%,#ffd58a 0,#f08a2c 3%,rgba(190,80,20,.35) 7%,transparent 24%),radial-gradient(ellipse at 35% 25%,rgba(150,70,25,.35),transparent 50%),radial-gradient(ellipse at 78% 70%,rgba(20,90,100,.35),transparent 50%),var(--space)}
+.no-webgl #space-canvas{opacity:0}
+.no-webgl .planet:before{content:"";position:absolute;inset:25%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--planet-color) 40%,#111 110%);box-shadow:0 0 18px var(--planet-color)}
+
+/* ---------- reading windows ---------- */
+.article-dialog,.about-dialog{position:fixed;width:min(760px,calc(100vw - 32px));max-width:none;max-height:86vh;padding:0;overflow:auto;border:1px solid rgba(115,193,224,.3);color:#e8ebf3;background:radial-gradient(ellipse at 50% 0%,rgba(30,65,99,.42),transparent 55%),#080d1b;box-shadow:0 20px 100px rgba(0,0,0,.8),0 0 35px rgba(68,165,210,.12)}.article-dialog::backdrop,.about-dialog::backdrop{background:rgba(0,3,12,.78);backdrop-filter:blur(8px)}.dialog-topbar{position:sticky;top:0;z-index:3;height:58px;padding:0 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(153,195,220,.16);background:rgba(7,12,26,.96)}.dialog-brand{color:#eef1f7;font:500 16px var(--sans);letter-spacing:-.07em;text-decoration:none}.dialog-brand span{color:#6bd9e8}.dialog-number{color:#8199ae;font:8px var(--mono);letter-spacing:.1em}.close-button{border:0;background:transparent;color:#b6c8d6;font:8px var(--mono);letter-spacing:.1em;cursor:pointer}.close-button span{margin-left:8px;font-size:17px}.article-content{width:min(590px,86%);margin:0 auto;padding:65px 0 80px}.article-category{color:#6fcce0;font:8px var(--mono);letter-spacing:.14em;margin:0 0 22px}.article-content h2,.about-content h2{color:#f0f1f5;font:300 clamp(36px,6vw,58px)/1.12 var(--sans);letter-spacing:-.065em;margin:0 0 17px}.article-ending{text-align:center;color:#71889b;font:8px var(--mono);letter-spacing:.14em;padding-top:25px;margin-top:55px;border-top:1px solid rgba(153,195,220,.16)}.dialog-footer{position:sticky;bottom:0;min-height:55px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(153,195,220,.14);background:rgba(7,12,26,.96);color:#8096a7;font:8px var(--mono);letter-spacing:.1em}.dialog-footer button{border:0;background:transparent;color:#bdeaf1;cursor:pointer;font:8px var(--mono)}.about-dialog{width:min(560px,calc(100vw - 32px))}.about-content{padding:70px 9% 65px}.about-content h2{margin:35px 0 28px}.about-content h2 em{color:#79cbdc;font-weight:300}.about-content>p:not(.article-category){color:#c0c9d9;font:13px/2.1 var(--serif)}.about-signature{margin-top:40px;color:#80b7c7;font:8px var(--mono);letter-spacing:.14em}
+
+/* the universe stays visible, and moving, around the window */
+.article-dialog,.about-dialog{border-color:rgba(200,220,235,.16);background:rgba(6,9,17,.955);max-height:88vh;max-height:88svh;scrollbar-width:thin;scrollbar-color:rgba(200,220,235,.25) transparent;box-shadow:0 30px 120px rgba(0,0,0,.65)}
+.article-dialog::backdrop,.about-dialog::backdrop{background:rgba(1,3,9,.38);backdrop-filter:none}
+.dialog-topbar,.dialog-footer{background:rgba(6,9,17,.98)}
+.article-dialog .dialog-topbar,.article-dialog .dialog-footer{background:#060911}
+.article-dialog[open],.about-dialog[open]{animation:window-in .75s cubic-bezier(.2,.7,.2,1)}
+.article-dialog[open]::backdrop,.about-dialog[open]::backdrop{animation:veil-in .75s ease}
+@keyframes window-in{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes veil-in{from{opacity:0}to{opacity:1}}
+.dialog-number,.close-button,.dialog-footer,.dialog-footer button,.article-category,.article-ending,.about-signature{font-size:11px;letter-spacing:.05em}
+.close-button,.dialog-footer button{min-height:44px;padding:0 4px}.close-button:hover,.dialog-footer button:hover{color:#fff}
+.article-dialog 
+.article-content h2,.about-content h2{letter-spacing:-.045em}
+
+/* ---------- article: label > title > date > opening thought > body ---------- */
+.article-dialog{--read:"Source Serif 4","Noto Serif SC","Songti SC",Georgia,serif;--leading:1.62;overflow-anchor:none}
+.article-content:lang(zh){--read:"Noto Serif SC","Songti SC","Source Serif 4",Georgia,serif;--leading:1.75}
+.article-dialog .article-content{padding:56px 0 60px}
+.article-label{margin:0 0 16px;color:var(--accent,#6fcce0);font:12px/1.5 var(--mono);letter-spacing:.14em}
+.article-content h2{margin:0 0 16px;text-wrap:balance}
+.article-date{display:block;color:#a1a7b2;font:12px/1.5 var(--mono);letter-spacing:.08em}
+.article-intro{margin:32px 0 0;padding:2px 0 2px 20px;border-left:1px solid var(--accent,#60b8d0);color:#b4bbc7;font:400 18px/var(--leading) var(--read);text-wrap:pretty}
+.article-header{margin-bottom:46px}
+/* one family, one size, one line height; emphasis comes only from weight or tone */
+.article-body{color:#cfd4de;font:400 17px/var(--leading) var(--read);overflow-wrap:anywhere}
+.article-body p{margin:0 0 1em}
+.article-body strong,.article-body b{font:inherit;font-weight:600;color:#eef0f5}
+.article-body h3{margin:1.9em 0 .6em;color:#f3f4f7;font:600 19px/1.5 var(--read);text-wrap:pretty}
+.article-body h3:first-child{margin-top:0}.article-body h3+h3{margin-top:0}
+.article-body .lead{color:#eef0f5}
+.article-body .note{padding-left:22px;color:#a9b1c0;border-left:1px solid rgba(200,215,230,.22)}
+.article-body .note+.note{margin-top:-.2em}
+.article-body .latin{font-family:"Source Serif 4",Georgia,serif}
+.article-body .source{display:block;margin-top:3px;color:#8a919d;font-size:13.5px;line-height:1.55}
+.article-body cite{font-style:italic}.article-body:lang(zh) cite{font-style:normal}
+.article-ending{border-top:0;margin-top:52px;padding-top:0}
+.language-switch{display:flex;align-items:center;gap:8px;margin-left:-4px}
+.dialog-footer .language-switch button{color:#8a919d;transition:color .3s}
+.dialog-footer .language-switch button[aria-pressed=true]{color:#fff}
+@media(hover:hover){.dialog-footer .language-switch button:hover{color:#dfe5ec}}
+.about-content>p:not(.article-category){font-size:16px}
+
+@media(max-width:760px){
+  .middle-left,.middle-right{top:74%}.top-left,.middle-left,.bottom-left{left:5%}.top-right,.middle-right,.bottom-right{right:5%}.top-left,.top-center,.top-right{top:24px}.bottom-left,.bottom-center,.bottom-right{bottom:44px}.copyright{bottom:18px}
+  .planet-name{font-size:13px}.planet-type{display:none}.skip-intro{right:5%;top:12px}
+  .creator-card{width:min(356px,calc(100vw - 24px));padding:13px 14px 11px;gap:0 14px}.creator-card.has-photo{grid-template-columns:104px minmax(0,1fr)}.creator-photo{width:104px;min-height:139px}.creator-text p{margin-bottom:7px;font-size:11.5px;line-height:1.55}.creator-links a{padding:9px 0}.creator-card small{margin-top:7px;padding-top:7px;font-size:9.5px;letter-spacing:.02em}
+  .article-dialog,.about-dialog{width:calc(100vw - 20px)}
+  .article-content{width:86%}.article-dialog .article-content{padding:38px 0 48px}.dialog-topbar,.dialog-footer{padding:0 16px}.article-intro{font-size:17px;margin-top:26px;padding-left:16px}.article-header{margin-bottom:38px}.article-body{font-size:16.5px}.article-body h3{font-size:18px}.article-body .note{padding-left:16px}
+}
+@media(max-width:760px) and (max-height:700px){.middle-left,.middle-right{top:70%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,*::backdrop{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
