@@ -247,12 +247,8 @@ window.ESSAYS = [
       "zh": {
         "label": "电影与哲学",
         "title": "L’Inconnue",
-        "intro": "从名字被唤起，到我们应声回答，中间有一段极短的沉默。那里住着一个我们素未谋面的人。",
+        "intro": "两个关于灵与肉的问题…（但好像不止两个）",
         "body": [
-          {
-            "type": "paragraph",
-            "text": "两个关于灵与肉的问题…（但好像不止两个）"
-          },
           {
             "type": "heading",
             "text": "Q1：如果我们的身体（身份）可以被篡改、清零，我们是不是可以活成另一个自己？"
@@ -318,12 +314,8 @@ window.ESSAYS = [
       "en": {
         "label": "FILM & PHILOSOPHY",
         "title": "L’Inconnue",
-        "intro": "Between the moment a name is called and the moment we answer to it, there is a small silence. Someone lives there whom we have never met.",
+        "intro": "Two questions about soul and flesh… (though there seem to be more than two)",
         "body": [
-          {
-            "type": "paragraph",
-            "text": "Two questions about soul and flesh… (though there seem to be more than two)"
-          },
           {
             "type": "heading",
             "text": "Q1: If our bodies (our identities) could be tampered with, reset to zero, could we live as another self?"
@@ -697,16 +689,8 @@ window.ESSAYS = [
       "zh": {
         "label": "电影与人生",
         "title": "How You Wanna Die?",
-        "intro": "安静的房间里，一句笑话往往比听上去更重。留意它之后的那个停顿，真话通常就坐在那里。",
+        "intro": "他以幽默、近乎戏谑的方式谈论死亡，但贯穿整部电影的，其实是他对生命意义的认真思考。",
         "body": [
-          {
-            "type": "lead",
-            "text": "关于死亡、孤独、尊严，以及自主选择的自由的思考。"
-          },
-          {
-            "type": "paragraph",
-            "text": "他以幽默、近乎戏谑的方式谈论死亡，但贯穿整部电影的，其实是他对生命意义的认真思考。"
-          },
           {
             "type": "heading",
             "text": "我其实并不是真的想死。"
@@ -760,16 +744,8 @@ window.ESSAYS = [
       "en": {
         "label": "FILM & LIFE",
         "title": "How You Wanna Die?",
-        "intro": "A joke told in a quiet room weighs more than it seems. Listen for the pause that follows it; that is usually where the truth sits down.",
+        "intro": "He talks about death with humor, in a manner that is almost playful, but what runs through the whole film is, in fact, his serious reflection on the meaning of life.",
         "body": [
-          {
-            "type": "lead",
-            "text": "Thoughts on death, loneliness, dignity, and the freedom to choose for oneself."
-          },
-          {
-            "type": "paragraph",
-            "text": "He talks about death with humor, in a manner that is almost playful, but what runs through the whole film is, in fact, his serious reflection on the meaning of life."
-          },
           {
             "type": "heading",
             "text": "I don’t actually want to die."
