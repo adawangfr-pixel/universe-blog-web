@@ -274,12 +274,12 @@
     $('dialog-intro').textContent = text.intro;
     $('dialog-body').innerHTML = renderBodySafe(text.body);
     $('dialog-ending').textContent = ui.ending;
-    languageButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.language === language));
+    markView();
   }
   function openArticle(index) {
     const essay = essays[index]; if (!essay) return; activeIndex = index;
     $('dialog-number').textContent = `FRAGMENT / ${String(index + 1).padStart(2, '0')} — ${String(essays.length).padStart(2, '0')}`;
-    renderArticle();
+    renderArticle(); renderWork(); articlePlace = 0;
     articleDialog.style.setProperty('--accent', (universe.config.planets[index] || {}).css || '');
     if (!articleDialog.open) articleDialog.showModal();
     articleDialog.scrollTop = 0;
@@ -298,7 +298,37 @@
     else { const b = blocks()[at].getBoundingClientRect(); articleDialog.scrollTop += b.top + b.height * through - line; }
     if (!reducedMotion) $('dialog-article').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
   }
-  languageButtons.forEach(b => b.addEventListener('click', () => switchLanguage(b.dataset.language)));
+  languageButtons.forEach(b => b.addEventListener('click', () => { leaveWork(); switchLanguage(b.dataset.language); }));
+
+  /* THE WORK: a third view beside the two languages, about the original work (essay.work in articles.js) */
+  let workOpen = false, articlePlace = 0; // where the reader was in the article before looking at the work
+  function markView() {
+    languageButtons.forEach(b => b.setAttribute('aria-pressed', !workOpen && b.dataset.language === language));
+    $('show-work').setAttribute('aria-pressed', workOpen);
+    $('dialog-article').hidden = workOpen; $('dialog-work').hidden = !workOpen;
+  }
+  function renderWork() {
+    const essay = essays[activeIndex], w = essay.work, section = $('dialog-work');
+    if (!w) { section.innerHTML = '<p class="work-text">The work behind this article has not been added yet.</p>'; return; }
+    const outside = (href, label, name) => `<a class="${name}" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    section.innerHTML = `<p class="article-label">The work behind “${escapeHTML(essay.title)}”</p><h2>${escapeHTML(w.title)}</h2><p class="article-date">${escapeHTML([w.creator, w.year].filter(Boolean).join(' · '))}</p>
+      <figure class="work-figure"><div class="work-plate" aria-hidden="true"><b>${escapeHTML(w.year)}</b></div><figcaption>${escapeHTML(w.imageCaption)}${w.imageCredit ? ` · ${outside(w.imageSource, escapeHTML(w.imageCredit), 'work-credit')}` : ''}</figcaption></figure>
+      <p class="work-text">${escapeHTML(w.introduction)}</p>${w.wikipediaUrl ? outside(w.wikipediaUrl, 'READ ON WIKIPEDIA <span aria-hidden="true">↗</span>', 'work-link') : ''}`;
+    if (!w.imageUrl) return; // the plate stays: a quiet stand-in instead of a broken image
+    const figure = section.querySelector('.work-figure'), image = new Image();
+    image.alt = w.imageAlt || ''; image.draggable = false;
+    image.addEventListener('load', () => { figure.querySelector('.work-plate').replaceWith(image); figure.classList.add('has-image'); });
+    image.src = w.imageUrl;
+  }
+  const fadeIn = el => { if (!reducedMotion) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' }); };
+  function leaveWork() {
+    if (!workOpen) return;
+    workOpen = false; markView(); articleDialog.scrollTop = articlePlace; fadeIn($('dialog-article'));
+  }
+  $('show-work').addEventListener('click', () => {
+    if (workOpen) return;
+    articlePlace = articleDialog.scrollTop; workOpen = true; markView(); articleDialog.scrollTop = 0; fadeIn($('dialog-work'));
+  });
 
   const BLOCKS = { heading: t => `<h3>${t}</h3>`, note: t => `<p class="note">${t}</p>`, lead: t => `<p class="lead">${t}</p>`, paragraph: t => `<p>${t}</p>` };
   function renderBodySafe(body) {

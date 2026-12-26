@@ -11,6 +11,11 @@
                       Both bodies have the same blocks in the same order. Keep them aligned:
                       that is how switching language holds the reader's place.
 
+   work               the original work behind the article, shown under THE WORK
+     introduction     60-100 words, factual; wikipediaUrl opens in a new tab
+     imageUrl         a web address or ./assets/... ; leave it empty for the designed fallback
+     imageCredit      author and licence, linked to imageSource
+
    title and category at the top level are used by the homepage planets.
    subtitle, year, excerpt and tags are the earlier metadata, kept for reference and no longer shown. */
 window.ESSAYS = [
@@ -30,16 +35,29 @@ window.ESSAYS = [
     "cover": "forest",
     "publishedAt": "2026-09-20",
     "originalLanguage": "zh",
+
+    "work": {
+      "title": "Winnie-the-Pooh",
+      "creator": "A. A. Milne, illustrated by E. H. Shepard",
+      "year": "1926",
+
+      "introduction": "Winnie-the-Pooh is a children's book by the English author A. A. Milne, illustrated by E. H. Shepard and first published on 14 October 1926. Its ten linked stories follow a bear named Pooh and his companions, including Piglet, Eeyore, Owl and Rabbit, in the Hundred Acre Wood, together with a boy called Christopher Robin. The book became a classic of children's literature and has since been translated into dozens of languages.",
+
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Pooh_Shepard1928.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+      "imageAlt": "Original Winnie-the-Pooh book illustration by E. H. Shepard",
+      "imageCaption": "Original illustration by E. H. Shepard (1926)",
+      "imageCredit": "E. H. Shepard",
+      "imageSource": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Pooh_Shepard1928.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+
     "translations": {
       "zh": {
         "label": "文学",
         "title": "Winnie-the-Pooh",
-        "intro": "有些存在从不声张，也从不解释。要到很久以后，我们才会想起：隔壁房间的那盏灯，原来亮了一整晚。",
+        "intro": "如果要用一个词来概括这本书的主题，我会选择 companion——陪伴。",
         "body": [
-          {
-            "type": "paragraph",
-            "text": "如果要用一个词来概括这本书的主题，我会选择 companion——陪伴。"
-          },
           {
             "type": "paragraph",
             "text": "其实，这本书本身就是作者 A. A. Milne 写给自己的儿子 Christopher Robin 的。他为自己的孩子创造了一个幼稚、天真，却又充满欢乐的童话世界：在这里，孩子拥有一片属于自己的森林，也拥有一群性格截然不同的伙伴——有些胆小，有些敏感，有些悲观，有些莽撞，还有一个总是迷迷糊糊、却总能把平凡生活变成冒险的 Pooh。他们一起经历一些荒诞、琐碎、甚至毫无意义的事情，但正是这些事情构成了童年的快乐。"
@@ -117,12 +135,8 @@ window.ESSAYS = [
       "en": {
         "label": "LITERATURE",
         "title": "Winnie-the-Pooh",
-        "intro": "Some presences ask for nothing and explain nothing. We notice them only later, the way one notices that a lamp was on in the next room all evening.",
+        "intro": "If I had to choose one word for the theme of this book, it would be companion.",
         "body": [
-          {
-            "type": "paragraph",
-            "text": "If I had to choose one word for the theme of this book, it would be companion."
-          },
           {
             "type": "paragraph",
             "text": "The book was, in fact, written by A. A. Milne for his own son, Christopher Robin. For his child he created a storybook world that is childish and naive, yet full of joy. Here a child has a forest of his own, and a band of friends with utterly different temperaments: some timid, some sensitive, some pessimistic, some reckless, and one Pooh, forever muddled, who somehow always turns ordinary life into an adventure. Together they go through things that are absurd, trivial, even meaningless, and yet it is precisely these things that make up the happiness of childhood."
@@ -215,6 +229,20 @@ window.ESSAYS = [
     "cover": "mirror",
     "publishedAt": "2026-10-01",
     "originalLanguage": "zh",
+
+"work": {
+  "title": "L’Inconnue",
+  "creator": "Arthur Harari",
+  "year": "2026",
+  "introduction": "L’Inconnue, titled The Unknown in English, is a 2026 French-Italian film directed by Arthur Harari, who wrote it with Lucas Harari and Vincent Poymiro. It is loosely inspired by Le cas David Zimmerman, a graphic novel by the two Harari brothers. Léa Seydoux and Niels Schneider star in the story of David, a Parisian photographer who finds himself in another person’s body after an encounter with a stranger. The film competed for the Palme d’Or at Cannes in May 2026, won the Prix Jean Vigo, and opened in French cinemas on 26 August 2026.",
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/The_Unknown_(2026_film)",
+  "imageUrl": "https://www.ecranlarge.com/content/uploads/2026/05/cannes-2026-on-a-vu-linconnue-avec-lea-seydoux-jeu-de-double-fantastique-et-derangeant-1260x708.jpg",
+  "imageAlt": "Promotional still from L’Inconnue, showing a close-up portrait of a woman against a red-tinted double portrait.",
+  "imageCaption": "L’Inconnue (2026) — promotional image",
+  "imageCredit": "© Pathé Films, via Écran Large",
+  "imageSource": "https://www.ecranlarge.com/films/news/cannes-2026-avis-linconnue-lea-seydoux-fantastique"
+},
+
     "translations": {
       "zh": {
         "label": "电影与哲学",
@@ -376,6 +404,18 @@ window.ESSAYS = [
     "cover": "road",
     "publishedAt": "2026-10-17",
     "originalLanguage": "en",
+    "work": {
+      "title": "Oh, the Places You’ll Go!",
+      "creator": "Dr. Seuss",
+      "year": "1990",
+      "introduction": "Oh, the Places You’ll Go! is a picture book written and illustrated by Dr. Seuss, the pen name of Theodor Seuss Geisel. Random House published it on 22 January 1990, and it was the last of his books to appear in his lifetime. Told in rhyme and in the second person, it follows a young traveler, addressed as “you,” who leaves town and passes through strange and colorful landscapes, including the Waiting Place, where everyone is waiting for something. It has returned repeatedly to American bestseller lists and is a popular graduation gift.",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Oh,_the_Places_You%27ll_Go!",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/07/Oh%2C_the_Places_You%27ll_Go.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+      "imageAlt": "Original book cover of Oh, the Places You'll Go! by Dr. Seuss (1990).",
+      "imageCaption": "Original book cover, first published by Random House in 1990.",
+      "imageCredit": "Dr. Seuss · © Dr. Seuss Enterprises",
+      "imageSource": "https://upload.wikimedia.org/wikipedia/en/0/07/Oh%2C_the_Places_You%27ll_Go.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
     "translations": {
       "zh": {
         "label": "文学",
@@ -639,8 +679,20 @@ window.ESSAYS = [
       "Freedom"
     ],
     "cover": "venice",
-    "publishedAt": "2016-11-30",
+    "publishedAt": "2026-11-30",
     "originalLanguage": "zh",
+    "work": {
+      "title": "Wild Horse Nine",
+      "creator": "Martin McDonagh",
+      "year": "2026",
+      "introduction": "Wild Horse Nine is a 2026 black comedy-drama written and directed by Martin McDonagh. Set in 1973, it follows two CIA officers, Chris and Lee, played by John Malkovich and Sam Rockwell, who travel from Santiago to Easter Island shortly before the military coup in Chile. Chris is terminally ill, and the journey carries a purpose that he himself no longer remembers. Steve Buscemi, Mariana di Girolamo, Parker Posey and Tom Waits also appear. The film premiered in competition at the Venice Film Festival on 3 September 2026 and reached British and American cinemas on 6 November.",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/Wild_Horse_Nine",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Rapa_Nui%2C_Rano_Raraku.JPG/960px-Rapa_Nui%2C_Rano_Raraku.JPG",
+      "imageAlt": "A moai, one of the monumental stone figures of Easter Island, in profile against a blue sky at Rano Raraku",
+      "imageCaption": "Rano Raraku, Easter Island, where the film is set",
+      "imageCredit": "Javier Ramos Pinochet, CC BY-SA 3.0",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Rapa_Nui,_Rano_Raraku.JPG"
+    },
     "translations": {
       "zh": {
         "label": "电影与人生",
@@ -786,6 +838,18 @@ window.ESSAYS = [
     "cover": "prism",
     "publishedAt": "2026-12-13",
     "originalLanguage": "zh",
+    "work": {
+      "title": "You Can See Everything",
+      "creator": "Nathan Fielder and Lance Oppenheim",
+      "year": "2026",
+      "introduction": "You Can See Everything is a 2026 American documentary directed by Nathan Fielder and Lance Oppenheim and distributed by A24. Its subject is Elizabeth Holmes, the founder of the blood-testing company Theranos, who was convicted of fraud, together with her partner, Billy Evans. Filming covered the period before and during her prison sentence, and the footage is combined with re-enactments in which Amanda Seyfried plays Holmes, a role she first took in the series The Dropout. The film was first shown at the Telluride Film Festival in September 2026 and opened in cinemas on 16 October.",
+      "wikipediaUrl": "https://en.wikipedia.org/wiki/You_Can_See_Everything",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/You_Can_See_Everything_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "imageAlt": "Title lettering of the film, the words You Can See Everything in dark capitals on white, set on two overlapping lines",
+      "imageCaption": "Official theatrical poster for You Can See Everything (2026)",
+      "imageCredit": "A24 · Official film artwork",
+      "imageSource": "https://upload.wikimedia.org/wikipedia/en/9/9d/You_Can_See_Everything_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+    },
     "translations": {
       "zh": {
         "label": "电影与哲学",

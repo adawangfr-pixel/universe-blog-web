@@ -26,6 +26,7 @@ CONTROLS
   Hover an outer name   its concept and statement appear together (on a phone: tap to open, tap again to close)
   #about                add this to the page address to open the About window
   CHINESE / ENGLISH     bottom left of an article: switch language, keeping your place
+  THE WORK              beside the languages: the original work behind the article (edit "work" in articles.js)
   Esc                   skip the opening, or close a window
   Tab / Enter           every planet works from the keyboard
 
