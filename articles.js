@@ -6,12 +6,13 @@
      label            subject field shown above the title (one field only, no '/')
      title            article title
      intro            independent opening thought, not part of the article
-     body             blocks: paragraph | heading | note | lead
+     body             blocks: paragraph | heading | note | lead ;  **words** inside a text are set in bold
                       a block may carry source { author, work, detail }: the literary work it summarises
                       Both bodies have the same blocks in the same order. Keep them aligned:
                       that is how switching language holds the reader's place.
 
    work               the original work behind the article, shown under THE WORK
+     label            optional: replaces "The work behind" for a piece that has no original work
      introduction     60-100 words, factual; wikipediaUrl opens in a new tab
      imageUrl         a web address or ./assets/... ; leave it empty for the designed fallback
      imageCredit      author and licence, linked to imageSource
@@ -982,6 +983,227 @@ window.ESSAYS = [
           {
             "type": "paragraph",
             "text": "Perhaps what really matters is not finally finding that so-called optimal interpretation, but, in the face of a complex reality, still keeping the ability to look from many angles, and the right to think independently and to interpret anew."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "when-we-see-the-past",
+    "title": "When We See the Past",
+    "category": "Life",
+    "date": "06",
+    "publishedAt": "2026-12-30",
+    "originalLanguage": "en",
+    "work": {
+      "label": "The moment behind",
+      "title": "When We See the Past",
+      "creator": "Ada Wang",
+      "year": "2026",
+      "introduction": "A personal journal entry. There is no book or film behind it, only a hike with a friend and a conversation on the way to the mountain.",
+      "wikipediaUrl": "",
+      "imageUrl": "./assets/IMG_1224.jpeg",
+      "imageAlt": "Snow-covered mountains under a blue sky, with a valley of dark pines, bare birches and patches of snow in front",
+      "imageCaption": "Snow-covered mountains and a winter valley",
+      "imageCredit": "",
+      "imageSource": ""
+    },
+    "translations": {
+      "zh": {
+        "label": "生活",
+        "title": "When We See the Past",
+        "intro": "几天前，我和一位朋友去徒步。上山的路上，他跟我讲起了最近他和女朋友之间发生的一件事。",
+        "body": [
+          {
+            "type": "paragraph",
+            "text": "我至今还记得我们谈话的一些片段。"
+          },
+          {
+            "type": "note",
+            "text": "**A：**她以前跟你很像。不管我提议什么，她都会说好，然后我们不用多商量，就开始一趟旅行或者一个活动。"
+          },
+          {
+            "type": "note",
+            "text": "**我：**听起来不错。"
+          },
+          {
+            "type": "note",
+            "text": "**A：**我喜欢你，就是因为这个。"
+          },
+          {
+            "type": "note",
+            "text": "**我：**（沉默）"
+          },
+          {
+            "type": "note",
+            "text": "**A：**我姐姐也给人这种感觉。什么活动她都乐意参加，又酷又爽快。你们俩很像。我喜欢你，就是因为这个。"
+          },
+          {
+            "type": "note",
+            "text": "**我：**那你知道，她为什么不像以前那样喜欢跟你一起出去了吗？"
+          },
+          {
+            "type": "note",
+            "text": "**A：**（沉默）"
+          },
+          {
+            "type": "note",
+            "text": "**我：**也许聊一聊会有帮助。不然，你最后可能会自己揣测起来。"
+          },
+          {
+            "type": "note",
+            "text": "**A：**不会的。我不会那样。我从不揣测。"
+          },
+          {
+            "type": "note",
+            "text": "**我：**真的吗？那好吧。希望你们俩能一直聊下去。"
+          },
+          {
+            "type": "note",
+            "text": "**A：**会的，我们会的。"
+          },
+          {
+            "type": "heading",
+            "text": "记住一个人"
+          },
+          {
+            "type": "paragraph",
+            "text": "之后，我一直在想我们的那段对话。也许，比较是我们理解关系时不可避免的一部分。我们透过曾经存在的事物，或者透过另一个人的存在，来看待眼前的一切。"
+          },
+          {
+            "type": "paragraph",
+            "text": "**可是，记得一个人曾经的样子，会不会渐渐变成对他现在是谁的一种质疑？**"
+          },
+          {
+            "type": "heading",
+            "text": "书写一个人"
+          },
+          {
+            "type": "paragraph",
+            "text": "第二天，他给我发了几条消息，说了他接下来一周的计划，并邀请我一起。"
+          },
+          {
+            "type": "paragraph",
+            "text": "我在想，我们把别人放进自己故事里的方式，是否也决定了我们如何看待他们：1）如果一个人成了我们生命里的一整本书，我们是不是就会开始对他抱有更多期待，记住每一个章节，并把现在的他和曾经的他相比较？2）如果他只是我们自己书中的一页，他的变化是不是就更容易被接受？"
+          },
+          {
+            "type": "paragraph",
+            "text": "那么，3）我们如何决定一个人在我们的生命里占据多大的空间？4）又是谁来决定，一个人是一本书、一个章节，还是仅仅一页？"
+          },
+          {
+            "type": "paragraph",
+            "text": "也许，无论我们多么努力地避免，比较总会找到进入关系的路。**也许这只是一个安静的结果：我们曾与一个人共享了足够多的书页，多到足以记得他曾经的样子。**"
+          },
+          {
+            "type": "paragraph",
+            "text": "我读了他的消息，但没有回复。"
+          },
+          {
+            "type": "heading",
+            "text": "改写一个人"
+          },
+          {
+            "type": "paragraph",
+            "text": "我们记住的，究竟是人们本来的样子，还是我们曾经在自己的故事里，为他们安排的那个角色？"
+          }
+        ]
+      },
+      "en": {
+        "label": "LIFE",
+        "title": "When We See the Past",
+        "intro": "Several days ago, I went hiking with a friend. On our way to the mountain, he told me about something that had recently happened between him and his girlfriend.",
+        "body": [
+          {
+            "type": "paragraph",
+            "text": "I can still recall parts of our conversation."
+          },
+          {
+            "type": "note",
+            "text": "**A:** She used to be like you. Whenever I suggested something, she would say yes, and we would start a trip or an activity without too much discussion."
+          },
+          {
+            "type": "note",
+            "text": "**Me:** Sounds good."
+          },
+          {
+            "type": "note",
+            "text": "**A:** That's why I like you."
+          },
+          {
+            "type": "note",
+            "text": "**Me:** (Silence)"
+          },
+          {
+            "type": "note",
+            "text": "**A:** My sister has the same vibe. She's always up for joining events, cool and straightforward. You two are similar. That's the reason I like you."
+          },
+          {
+            "type": "note",
+            "text": "**Me:** So, do you know why she doesn't enjoy hanging out with you as much as she used to?"
+          },
+          {
+            "type": "note",
+            "text": "**A:** (Silence)"
+          },
+          {
+            "type": "note",
+            "text": "**Me:** Maybe talking would help. Otherwise, you might end up making assumptions."
+          },
+          {
+            "type": "note",
+            "text": "**A:** No. I wouldn't. I never make assumptions."
+          },
+          {
+            "type": "note",
+            "text": "**Me:** Really? Fine, then. I hope you two can keep talking."
+          },
+          {
+            "type": "note",
+            "text": "**A:** Yes, we will."
+          },
+          {
+            "type": "heading",
+            "text": "Remembering someone"
+          },
+          {
+            "type": "paragraph",
+            "text": "I kept thinking about our conversation afterwards. Perhaps comparison is an inevitable part of how we understand relationships. We look at what exists now through the lens of what once existed, or through the presence of someone else."
+          },
+          {
+            "type": "paragraph",
+            "text": "**But does remembering what someone used to be gradually become a way of questioning who they are now?**"
+          },
+          {
+            "type": "heading",
+            "text": "Writing someone"
+          },
+          {
+            "type": "paragraph",
+            "text": "The following day, he sent me a few messages, sharing his plans for the coming week and inviting me to join him."
+          },
+          {
+            "type": "paragraph",
+            "text": "I wonder whether the way we place people within our own stories shapes how we see them: 1) If someone becomes an entire book in our lives, do we begin to expect more from them, to remember every chapter, and to compare who they are now with who they once were? 2) If they are merely a page in our own book, does their changing presence become easier to accept?"
+          },
+          {
+            "type": "paragraph",
+            "text": "Then, 3) how do we decide how much space someone occupies in our lives? 4) And who decides whether a person is a book, a chapter, or simply a page?"
+          },
+          {
+            "type": "paragraph",
+            "text": "Perhaps comparison will always find its way into our relationships, regardless of how much we try to avoid it. **It may simply be one of the quiet consequences of having shared enough pages with someone to remember who they used to be.**"
+          },
+          {
+            "type": "paragraph",
+            "text": "I read his messages, but I didn't reply."
+          },
+          {
+            "type": "heading",
+            "text": "Rewriting someone"
+          },
+          {
+            "type": "paragraph",
+            "text": "Do we remember people as they were, or as the characters we once cast them as in our own stories?"
           }
         ]
       }

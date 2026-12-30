@@ -195,14 +195,20 @@
       const m = markers[i], hit = Math.max(p.r * 2 + 18, 52), gap = p.r + 13;
       // labels point away from the sun, unless the window edge is in the way
       const fitsL = p.x - gap - m.w > 10, fitsR = p.x + gap + m.w < f.W - 10, off = p.x - f.sun.x, was = m.left;
-      if (Math.abs(off) > 24) m.left = off < 0;
+      const host = p.host >= 0 ? f.planets[p.host] : null, side = host ? p.x - host.x : off; // a moon's label faces away from its planet
+      if (Math.abs(side) > (host ? 10 : 24)) m.left = side < 0;
       if (m.left && !fitsL && fitsR) m.left = false; else if (!m.left && !fitsR && fitsL) m.left = true;
       if (m.left !== was) m.info.animate([{ opacity: 0 }, { opacity: 0, offset: .25 }, { opacity: 1 }], reducedMotion ? 1 : 900);
       m.el.style.width = m.el.style.height = `${hit}px`;
       m.el.style.transform = `translate3d(${(p.x - hit / 2).toFixed(2)}px,${(p.y - hit / 2).toFixed(2)}px,0)`;
       m.el.style.visibility = p.visible ? '' : 'hidden';
       m.el.style.zIndex = 1000 - Math.round(p.depth * 5);
-      boxes.push({ i, x: m.left ? p.x - gap - m.w : p.x + gap, y: p.y - m.h / 2, w: m.w, h: m.h, gap });
+      boxes.push({ i, x: m.left ? p.x - gap - m.w : p.x + gap, y: p.y - m.h / 2, base: p.y - m.h / 2, w: m.w, h: m.h, gap });
+    });
+    f.planets.forEach((p, i) => { // where a moon's label and its planet's would meet, the moon's rests above
+      if (!(p.host >= 0)) return;
+      const b = boxes[i], o = boxes[p.host];
+      if (b.x < o.x + o.w + 8 && o.x < b.x + b.w + 8) b.y = Math.min(b.y, o.y - b.h - 6);
     });
     // labels that would collide ease apart vertically
     boxes.sort((a, b) => a.y - b.y);
@@ -217,7 +223,7 @@
       if (A.x < B.x + B.w + 8 && B.x < A.x + A.w + 8) { const o = target[a] + A.h + 6 - target[b]; if (o > 0) { target[a] -= o / 2; target[b] += o / 2; } }
     }
     boxes.forEach((b, k) => {
-      const m = markers[b.i], want = target[k] - b.y;
+      const m = markers[b.i], want = target[k] - b.base;
       m.shift += (want - m.shift) * (reducedMotion ? 1 : .08);
       m.info.style.transform = `translate3d(${(m.left ? -b.gap - m.w : b.gap).toFixed(1)}px,${(m.shift - m.h / 2).toFixed(1)}px,0)`;
       m.info.style.textAlign = m.left ? 'right' : 'left';
@@ -311,7 +317,7 @@
     const essay = essays[activeIndex], w = essay.work, section = $('dialog-work');
     if (!w) { section.innerHTML = '<p class="work-text">The work behind this article has not been added yet.</p>'; return; }
     const outside = (href, label, name) => `<a class="${name}" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-    section.innerHTML = `<p class="article-label">The work behind “${escapeHTML(essay.title)}”</p><h2>${escapeHTML(w.title)}</h2><p class="article-date">${escapeHTML([w.creator, w.year].filter(Boolean).join(' · '))}</p>
+    section.innerHTML = `<p class="article-label">${escapeHTML(w.label || 'The work behind')} “${escapeHTML(essay.title)}”</p><h2>${escapeHTML(w.title)}</h2><p class="article-date">${escapeHTML([w.creator, w.year].filter(Boolean).join(' · '))}</p>
       <figure class="work-figure"><div class="work-plate" aria-hidden="true"><b>${escapeHTML(w.year)}</b></div><figcaption>${escapeHTML(w.imageCaption)}${w.imageCredit ? ` · ${outside(w.imageSource, escapeHTML(w.imageCredit), 'work-credit')}` : ''}</figcaption></figure>
       <p class="work-text">${escapeHTML(w.introduction)}</p>${w.wikipediaUrl ? outside(w.wikipediaUrl, 'READ ON WIKIPEDIA <span aria-hidden="true">↗</span>', 'work-link') : ''}`;
     if (!w.imageUrl) return; // the plate stays: a quiet stand-in instead of a broken image
@@ -335,7 +341,7 @@
     return (Array.isArray(body) ? body : []).map(b => (BLOCKS[b.type] || BLOCKS.paragraph)(typeset(b.text) + renderSource(b.source))).join('');
   }
   // Chinese fonts draw ’ full width, which splits words such as L’Inconnue: set those in the Latin face.
-  const typeset = text => escapeHTML(text).replace(/[A-Za-z]+’[A-Za-z]+/g, '<span class="latin" lang="en">$&</span>');
+  const typeset = text => escapeHTML(text).replace(/[A-Za-z]+’[A-Za-z]+/g, '<span class="latin" lang="en">$&</span>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   function renderSource(s) { // "See ..." marks a summary of the work, not a quotation from it
     if (!s) return '';
     const ui = LANGUAGES[language], gap = language === 'en' ? ' ' : '';

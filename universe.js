@@ -22,13 +22,16 @@
       { a: 5.2,  e: .07, inc: 7,   node: 20,  period: 46,  phase: .93, r: .66, spin: .16, tilt: .1,
         type: 0, css: '#ffd778', glow: [1, .60, .16],   A: [.30, .085, .012], B: [.86, .42, .07],  C: [1, .80, .36] },
       { a: 7.7,  e: .12, inc: -9,  node: 75,  period: 83,  phase: .44, r: .78, spin: .09, tilt: .3,
-        type: 1, css: '#ff9f7d', glow: [1, .30, .13],   A: [.14, .035, .022], B: [.56, .17, .085], C: [.96, .58, .40], moon: true },
+        type: 1, css: '#ff9f7d', glow: [1, .30, .13],   A: [.14, .035, .022], B: [.56, .17, .085], C: [.96, .58, .40] },
       { a: 10.3, e: .06, inc: 5,   node: 200, period: 131, phase: .12, r: .88, spin: .11, tilt: .4,
         type: 2, css: '#73eafa', glow: [.16, .72, 1],   A: [.008, .10, .21],  B: [.05, .38, .43],  C: [.62, .95, .92] },
       { a: 13.1, e: .10, inc: -6,  node: 130, period: 189, phase: .66, r: .94, spin: .06, tilt: .2,
         type: 3, css: '#bba8ff', glow: [.50, .30, 1],   A: [.035, .022, .085], B: [.15, .095, .32], C: [.40, .31, .66] },
       { a: 15.9, e: .08, inc: 8,   node: 310, period: 262, phase: .36, r: 1.08, spin: .08, tilt: .45,
-        type: 4, css: '#ff9fc0', glow: [1, .28, .52],   A: [.29, .055, .12],  B: [.80, .27, .38],  C: [1, .77, .76], ring: true }
+        type: 4, css: '#ff9fc0', glow: [1, .28, .52],   A: [.29, .055, .12],  B: [.80, .27, .38],  C: [1, .77, .76], ring: true },
+      // A moon that carries an article: it circles planet `moonOf` (0 = first). List moons after all planets.
+      // r and orbit are relative to that planet's radius; period in seconds.
+      { moonOf: 1, r: .24, orbit: 2.35, period: 36, css: '#d3dcea' }
     ]
   };
 
@@ -79,7 +82,7 @@
 
   window.createUniverse = function createUniverse({ canvas, count, reducedMotion, onFrame, onIntroEnd }) {
     const S = window.UNIVERSE_SHADERS;
-    const planetsCfg = CONFIG.planets.slice(0, count);
+    const slots = CONFIG.planets.slice(0, count), planetsCfg = slots.filter(c => !(c.moonOf >= 0));
 
     let renderer = null;
     try {
@@ -105,7 +108,7 @@
     let introT = reducedMotion ? CONFIG.introLength : 0, introDone = reducedMotion, skipping = false;
     let sunNear = false, sunGlow = 0; // the sun brightens a little while the creator's card is open
     let hover = -1, focus = -1, hold = 0, holding = false;
-    const hoverAmt = planetsCfg.map(() => 0);
+    const hoverAmt = slots.map(() => 0);
     const user = { yaw: 0, pitch: 0, zoom: 1, tYaw: 0, tPitch: 0, tZoom: 1, mx: 0, my: 0, tmx: 0, tmy: 0 };
 
     const shader = (o) => new THREE.ShaderMaterial(o);
@@ -121,6 +124,18 @@
         head: { value: 0 }, draw: { value: 1 }, gap: { value: 0 }, line: { value: 1 }, ax: { value: 1 }, bx: { value: 1 }
       };
     });
+    let moonTime = 0;
+    const moons = slots.filter(c => c.moonOf >= 0 && planets[c.moonOf]).map(cfg => ({
+      cfg, host: planets[cfg.moonOf], hostIndex: cfg.moonOf, size: cfg.r * planets[cfg.moonOf].cfg.r, pos: new THREE.Vector3(), local: new THREE.Vector3(), hover: { value: 0 }
+    }));
+    const bodies = [...planets, ...moons]; // one per article, in article order
+    const radius = b => (b.host ? b.size : b.cfg.r) * sizeScale;
+    function placeMoons() {
+      moons.forEach(m => {
+        const w = TAU * moonTime / m.cfg.period, R = m.host.cfg.r * sizeScale * m.cfg.orbit;
+        m.local.set(Math.cos(w) * R, Math.sin(w) * R * .28, Math.sin(w) * R); m.pos.copy(m.host.pos).add(m.local); m.angle = w;
+      });
+    }
     function placePlanets() {
       planets.forEach(p => {
         const c = p.cfg, M = TAU * (c.phase + orbitTime / c.period);
@@ -228,9 +243,9 @@
           add(new THREE.Mesh(new THREE.RingGeometry(1.42, 2.37, 128, 1), shader({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexShader: S.sphereV, fragmentShader: S.ringF, uniforms: { ...common, uPos: { value: p.pos }, uRad: p.ringRad } })), 21, tilt);
           p.ring = tilt.children[1]; p.ring.rotation.x = 1.25;
         }
-        if (c.moon) {
-          p.moon = add(new THREE.Mesh(ball, shader({ vertexShader: S.sphereV, fragmentShader: S.planetF, uniforms: { ...common, uType: { value: 1 }, uSeed: { value: 31 }, uA: col3([.10, .10, .11]), uB: col3([.34, .33, .33]), uC: col3([.78, .76, .72]), uGlow: col3([.35, .38, .45]) } })), 0, p.group);
-        }
+        moons.filter(m => m.host === p).forEach(m => {
+          m.mesh = add(new THREE.Mesh(ball, shader({ vertexShader: S.sphereV, fragmentShader: S.planetF, uniforms: { ...common, uHover: m.hover, uType: { value: 1 }, uSeed: { value: 31 }, uA: col3([.10, .10, .11]), uB: col3([.34, .33, .33]), uC: col3([.78, .76, .72]), uGlow: col3([.35, .38, .45]) } })), 0, p.group);
+        });
         system.add(p.group);
         const s = strip(320), g = new THREE.BufferGeometry(); g.setAttribute('position', s.v); g.setIndex(s.ix);
         add(new THREE.Mesh(g, shader({ ...additive, side: THREE.DoubleSide, vertexShader: S.orbitV, fragmentShader: S.orbitF, uniforms: { ...u, uWidth: { value: 5.5 }, uP: { value: p.P }, uQ: { value: p.Q }, uAx: p.ax, uBx: p.bx, uE: { value: c.e }, uHead: p.head, uDraw: p.draw, uColor: col3(c.glow), uHover: p.hover, uGap: p.gap, uAmt: p.line } })), 8);
@@ -293,10 +308,15 @@
       out.pos.set(Math.sin(y) * Math.cos(p) * D, Math.sin(p) * D, Math.cos(y) * Math.cos(p) * D).add(out.look);
     }
     function closeShot(p, t, out) {
-      const r = p.cfg.r * sizeScale;
+      const r = radius(p);
+      if (p.host) { // a moon: seen from its outer side, turned towards the light, never from inside its planet
+        v1.copy(p.local).normalize(); v2.copy(p.pos).normalize().negate(); v2.addScaledVector(v1, -v2.dot(v1)).addScaledVector(UP, .25).normalize();
+        out.pos.copy(p.pos).addScaledVector(v1, r * 3.4).addScaledVector(v2, r * (6.2 + .3 * Math.sin(t * .2)));
+      } else {
       v1.copy(p.pos).normalize();                               // sun > planet
       v2.crossVectors(UP, v1).normalize();
       out.pos.copy(p.pos).addScaledVector(v1, -r * 2.6).addScaledVector(v2, r * (6.4 + .4 * Math.sin(t * .2))).addScaledVector(UP, r * (1.7 + .3 * Math.sin(t * .13)));
+      }
       // keep the planet beside the reading window, not hidden behind it
       v3.copy(p.pos).sub(out.pos).cross(UP).normalize();
       const shift = r * 6.9 * Math.tan(CONFIG.fov * Math.PI / 360) * camera.aspect * (W > 1100 ? .74 : 0);
@@ -307,7 +327,7 @@
       const s = 1 - Math.exp(-dt * 3.2);
       user.yaw += (user.tYaw - user.yaw) * s; user.pitch += (user.tPitch - user.pitch) * s; user.zoom += (user.tZoom - user.zoom) * s;
       const m = 1 - Math.exp(-dt * 1.4); user.mx += (user.tmx - user.mx) * m; user.my += (user.tmy - user.my) * m;
-      if (focus >= 0) closeShot(planets[focus], t, want); else wideShot(t, want);
+      if (focus >= 0) closeShot(bodies[focus], t, want); else wideShot(t, want);
       if (flight < 1) {
         flight = Math.min(1, flight + dt / flightLen); const e = smooth(flight);
         pose.pos.lerpVectors(from.pos, want.pos, e); pose.look.lerpVectors(from.look, want.look, e);
@@ -364,8 +384,8 @@
         p.draw.value = span(i, 6.0 + n * .15, 8.0 + n * .15) * 1.06; p.appear.value = a;
         p.body.scale.setScalar(Math.max(.001, p.cfg.r * sizeScale * a * (1 + p.hover.value * .14)));
         if (p.ring) { const s = p.cfg.r * sizeScale * Math.max(a, .001) * (1 + p.hover.value * .14); p.ring.scale.setScalar(s); p.ringRad.value = s; }
-        if (p.moon) { const w = t * .42, R = p.cfg.r * sizeScale * 2.35; p.moon.position.set(Math.cos(w) * R, Math.sin(w) * R * .28, Math.sin(w) * R); p.moon.scale.setScalar(Math.max(.001, p.cfg.r * sizeScale * .24 * a)); p.moon.rotation.y = -w; }
       });
+      moons.forEach(m => { m.mesh.position.copy(m.local); m.mesh.rotation.y = -m.angle; m.mesh.scale.setScalar(Math.max(.001, radius(m) * m.host.appear.value * (1 + m.hover.value * .3))); });
       spinners.forEach(([m, s, o]) => { m.rotation.y = o + t * s; });
       post.belt.scale.setScalar(orbitScale);
     }
@@ -377,11 +397,12 @@
       orbitRate += (((hover >= 0 || sunNear) && focus < 0 ? .10 : 1) - orbitRate) * (1 - Math.exp(-dt * 4));
       if (introT > 5.5) orbitTime += dt * orbitRate;
       hold += ((holding && focus < 0 ? 1 : 0) - hold) * (1 - Math.exp(-dt * (holding ? .9 : 1.5)));
-      hoverAmt.forEach((h, i) => { planets[i].hover.value = hoverAmt[i] = h + ((i === hover || i === focus ? 1 : 0) * (i === focus ? .35 : 1) - h) * (1 - Math.exp(-dt * 6)); });
+      hoverAmt.forEach((h, i) => { bodies[i].hover.value = hoverAmt[i] = h + ((i === hover || i === focus ? 1 : 0) * (i === focus ? .35 : 1) - h) * (1 - Math.exp(-dt * 6)); });
       planets.forEach((p, i) => { p.line.value += ((i === focus ? 0 : 1) - p.line.value) * (1 - Math.exp(-dt * 2.5)); }); // a planet's own thread steps aside in close-up
       sunGlow += ((sunNear && focus < 0 ? 1 : 0) - sunGlow) * (reducedMotion ? 1 : 1 - Math.exp(-dt * 5));
       u.uTime.value = simTime; u.uT4.value += dt * (.075 + hold * .22) * (introDone ? 1 : 1.8);
-      placePlanets(); moveCamera(dt, simTime);
+      if (introT > 5.5) moonTime += dt * (focus >= 0 && bodies[focus].host ? .06 : orbitRate); // it all but stops while its article is open
+      placePlanets(); placeMoons(); moveCamera(dt, simTime);
       keepInFrame(dt);
       u.uFocus.value = camera.position.length();
       if (renderer) stageLight(simTime);
@@ -406,7 +427,7 @@
     function report() {
       onFrame && onFrame({
         intro: introDone ? 1 : introT / CONFIG.introLength, introT, focus, W, H,
-        planets: planets.map(p => project(p.pos, p.cfg.r * sizeScale * (p.cfg.ring ? 1.5 : 1))),
+        planets: bodies.map(p => ({ ...project(p.pos, radius(p) * (p.cfg.ring ? 1.5 : 1)), host: p.host ? p.hostIndex : -1 })),
         sun: project(origin, CONFIG.sunRadius * mix(1, .8, portrait))
       });
     }

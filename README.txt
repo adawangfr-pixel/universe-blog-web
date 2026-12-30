@@ -7,7 +7,7 @@ RUN
 FILES
   index.html            page structure, reading window, About window
   styles.css            interface, reading windows, responsive rules
-  articles.js           your five articles, each in Chinese and English, with dates, labels and opening thoughts
+  articles.js           your six articles, each in Chinese and English, with dates, labels and opening thoughts
   fragments.js          the eight names, concepts and statements, and the copyright month and year
   creator.js            the identity card behind the sun: name, introduction, photo, email, GitHub
   assets/               your photograph goes here, as IMG_0195.jpeg
@@ -36,7 +36,8 @@ ADJUST (top of universe.js, CONFIG)
   circles       brightness of the linked circles (0 hides them)
   bloom         strength of the glow
   planets[]     orbit size, tilt, period (seconds per orbit), radius, colours, spin
-  A sixth article in articles.js needs a sixth entry in planets[].
+  Each article needs its own entry in planets[], in the same order. The sixth is the small moon of
+  L'Inconnue (moonOf). List new planets before the moons and keep the article order the same.
 
 BEHAVIOUR
   Resolution lowers itself automatically if the computer cannot keep up.
